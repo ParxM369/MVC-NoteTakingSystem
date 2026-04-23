@@ -1,0 +1,49 @@
+@model IEnumerable<NoteTakingSystem.Models.Note>
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var userRole = HttpContextAccessor.HttpContext.Session.GetString("UserRole");
+    var currentUserId = HttpContextAccessor.HttpContext.Session.GetInt32("UserId");
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark">My Notes Dashboard</h2>
+        <a asp-action="Create" class="btn btn-primary shadow">Add New Note</a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model) {
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    @if (!string.IsNullOrEmpty(item.ImagePath)) {
+                        <img src="@item.ImagePath" class="card-img-top" style="height: 200px; object-fit: cover;">
+                    }
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h5 class="card-title">@item.Title</h5>
+                            @if (item.IsGroupNote) { <span class="badge bg-warning text-dark">Group</span> }
+                        </div>
+                        <p class="text-muted small">@item.Content</p>
+                    </div>
+                    <div class="card-footer bg-light border-0">
+                        <div class="mb-2">
+                            <small class="text-primary fw-bold">
+                                <i class="bi bi-person-fill"></i> Created by: @(item.User != null ? item.User.Name : "User #" + item.UserId)
+                            </small>
+                        </div>
+                        
+                        @if (userRole == "Admin" || item.UserId == currentUserId) {
+                            <div class="d-flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@item.NoteId" class="btn btn-sm btn-outline-secondary w-100">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.NoteId" class="btn btn-sm btn-outline-danger w-100" onclick="return confirm('Delete this note?')">Delete</a>
+                            </div>
+                        } else {
+                            <div class="text-center py-1 bg-white rounded border"><small class="text-muted italic"><i class="bi bi-lock-fill"></i> Read-Only</small></div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

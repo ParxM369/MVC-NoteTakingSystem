@@ -1,0 +1,47 @@
+@model NoteTakingSystem.Models.Note
+@{ ViewData["Title"] = "Edit Note"; }
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow p-4 border-0">
+            <h3 class="mb-4 text-center">Update Note</h3>
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="NoteId" />
+                <input type="hidden" asp-for="UserId" />
+                <input type="hidden" asp-for="ImagePath" />
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label fw-bold"></label>
+                    <input asp-for="Title" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Content" class="form-label fw-bold"></label>
+                    <textarea asp-for="Content" class="form-control" rows="5"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Update Image</label>
+                    <input type="file" name="imageFile" class="form-control mb-2" />
+                    @if (!string.IsNullOrEmpty(Model.ImagePath)) {
+                        <img src="@Model.ImagePath" class="img-thumbnail" style="max-height: 100px;" />
+                    }
+                </div>
+
+                <div class="form-check form-switch mb-4">
+                    <input asp-for="IsGroupNote" class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Is Group Note?</label>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-warning btn-lg">Update Note</button>
+                    <a asp-action="Index" class="btn btn-link">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

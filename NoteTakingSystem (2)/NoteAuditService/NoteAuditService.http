@@ -1,0 +1,6 @@
+@NoteAuditService_HostAddress = http://localhost:5240
+
+GET {{NoteAuditService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

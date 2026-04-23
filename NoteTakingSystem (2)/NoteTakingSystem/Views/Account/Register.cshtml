@@ -1,0 +1,43 @@
+@model NoteTakingSystem.Models.User
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4 border p-4 shadow-sm bg-light rounded">
+        <h2 class="text-center mb-4">Create Account</h2>
+        <form asp-action="Register" method="post">
+            
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label font-weight-bold"></label>
+                <input asp-for="Name" class="form-control" placeholder="Enter your name" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label font-weight-bold"></label>
+                <input asp-for="Email" class="form-control" placeholder="name@example.com" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label font-weight-bold">Password</label>
+                <input asp-for="PasswordHash" type="password" class="form-control" placeholder="Choose a password" required />
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label font-weight-bold text-primary">Account Type</label>
+                <select asp-for="Role" class="form-select border-primary">
+                    <option value="User">Regular User (Personal Notes Only)</option>
+                    <option value="Admin">Administrator (Full Access to Group Notes)</option>
+                </select>
+                <small class="text-muted">Admins can edit and delete Group Notes.</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 shadow-sm">Register Now</button>
+        </form>
+        
+        <div class="text-center mt-3">
+            <p>Already registered? <a asp-action="Login" class="text-decoration-none">Login here</a></p>
+        </div>
+    </div>
+</div>
